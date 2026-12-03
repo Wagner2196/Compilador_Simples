@@ -1,0 +1,32 @@
+
+# Arquivos gerados pelo Flex
+/lex.yy.c
+/lexico.c
+
+# Arquivos gerados pelo Bison
+/sintatico.c
+/sintatico.h
+/sintatico.output
+
+# Executaveis
+/simples
+/lexico
+/mvs
+*.exe
+*.out
+
+# Arquivos objeto
+*.o
+
+# Arquivos temporarios
+*.tmp
+*.log
+/teste_erro.simples
+
+# Configuracoes locais de editores
+.vscode/
+.idea/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
