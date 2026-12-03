@@ -1,3 +1,4 @@
+
 identificador [a-zA-Z]([a-zA-Z0-9])*
 numero        [0-9]+
 espaco        [ \t\r]+
@@ -8,9 +9,12 @@ novalinha     [\n]
 %{
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "sintatico.h"
 
 int nlin = 1;
+char atomo[30];
+
 %}
 
 %%
@@ -61,17 +65,41 @@ nao           { return T_NAO; }
 <coment>\n    nlin++;
 
 <coment><<EOF>> {
-    fprintf(stderr, "Erro: comentario nao fechado. Linha %d\n", nlin);
+    fprintf(stderr,
+        "Erro: comentario nao fechado. Linha %d\n", nlin);
     exit(10);
 }
 
-{identificador} { return T_IDENTIF; }
-{numero}        { return T_NUMERO; }
+{identificador} {
+    if (yyleng >= sizeof(atomo)) {
+        fprintf(stderr,
+            "Erro lexico na linha %d: identificador muito longo\n",
+            nlin);
+        exit(10);
+    }
+
+    strcpy(atomo, yytext);
+    return T_IDENTIF;
+}
+
+{numero} {
+    if (yyleng >= sizeof(atomo)) {
+        fprintf(stderr,
+            "Erro lexico na linha %d: numero muito longo\n",
+            nlin);
+        exit(10);
+    }
+
+    strcpy(atomo, yytext);
+    return T_NUMERO;
+}
+
 {espaco}        ;
 {novalinha}     nlin++;
 
 . {
-    fprintf(stderr, "Erro lexico na linha %d: %s\n", nlin, yytext);
+    fprintf(stderr,
+        "Erro lexico na linha %d: %s\n", nlin, yytext);
     exit(10);
 }
 
