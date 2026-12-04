@@ -161,8 +161,14 @@ funcao
             if (quantidadeVariaveis)
                 fprintf(yyout, "\tAMEM\t%d\n", quantidadeVariaveis);
         }
-      T_INICIO lista_comandos T_FIMFUNCAO
-        { finalizaFuncao(); }
+           T_INICIO lista_comandos T_FIMFUNCAO
+        {
+            if (!$11)
+                erro("a funcao '%s' pode terminar sem retornar um valor",
+                     tabelaSimbolos[funcaoAtual].identificador);
+
+            finalizaFuncao();
+        }
     ;
 
 /* parametros sao passados somente por valor */
@@ -182,16 +188,23 @@ parametro
 
 lista_comandos
     : /* vazio */
+        { $$ = 0; }
     | lista_comandos comando
+        { $$ = $1 || $2; }
     ;
-
 comando
     : leitura
+        { $$ = 0; }
     | escrita
+        { $$ = 0; }
     | repeticao
+        { $$ = 0; }
     | selecao
+        { $$ = $1; }
     | atribuicao
+        { $$ = 0; }
     | retorno
+        { $$ = 1; }
     ;
 
 leitura
@@ -250,9 +263,11 @@ selecao
             fprintf(yyout, "L%d\tNADA\n", rotuloSenao);
         }
       lista_comandos T_FIMSE
-        { fprintf(yyout, "L%d\tNADA\n", desempilha()); }
+        {
+            fprintf(yyout, "L%d\tNADA\n", desempilha());
+            $$ = $5 && $8;
+        }
     ;
-
 atribuicao
     : T_IDENTIFICADOR
         { empilha(buscaVariavel(atomo)); }
