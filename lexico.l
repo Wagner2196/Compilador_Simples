@@ -1,110 +1,102 @@
+/*+-------------------------------------------------------------
+  |           UNIFAL - Universidade Federal de Alfenas.
+  |             BACHARELADO EM CIENCIA DA COMPUTACAO.
+  | Trabalho..: Funcao com retorno
+  | Disciplina: Teoria de Linguagens e Compiladores
+  | Professor.: Luiz Eduardo da Silva
+  | Aluno.....: Gabriel Ramirez Cardoso Rodrigues - 2024.1.08.033
+  |             Wagner Donizete Goncalves - 2019.1.08.047
+  | Data......: 03/12/2026
+  +-------------------------------------------------------------*/
 
-identificador [a-zA-Z]([a-zA-Z0-9])*
-numero        [0-9]+
-espaco        [ \t\r]+
-novalinha     [\n]
-
-%x coment
+/*
+ * Analisador lexico da linguagem Simples.
+ * O flex gera lexico.c, que e incluido em sintatico.y.
+ */
 
 %{
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include "sintatico.h"
 
-int nlin = 1;
-char atomo[30];
+#define TAMANHO_ATOMO 100
 
+char atomo[TAMANHO_ATOMO];   /* lexema do ultimo identificador/numero lido */
+int numeroLinha = 1;
+
+void erro(const char *formato, ...);
+void copiaAtomo(const char *texto, int tamanho);
 %}
 
-%%
+%option noyywrap nounput noinput
 
-programa      { return T_PROG; }
-inicio        { return T_INICIO; }
-fimprograma   { return T_FIM; }
-
-leia          { return T_LEIA; }
-escreva       { return T_ESCREVA; }
-
-se            { return T_SE; }
-entao         { return T_ENTAO; }
-senao         { return T_SENAO; }
-fimse         { return T_FIMSE; }
-
-enquanto      { return T_ENQTO; }
-faca          { return T_FACA; }
-fimenquanto   { return T_FIMENQTO; }
-
-inteiro       { return T_INTEIRO; }
-logico        { return T_LOGICO; }
-
-"+"           { return T_MAIS; }
-"-"           { return T_MENOS; }
-"*"           { return T_VEZES; }
-div           { return T_DIV; }
-
-">"           { return T_MAIOR; }
-"<"           { return T_MENOR; }
-"="           { return T_IGUAL; }
-
-e             { return T_E; }
-ou            { return T_OU; }
-nao           { return T_NAO; }
-
-"<-"          { return T_ATRIB; }
-"("           { return T_ABRE; }
-")"           { return T_FECHA; }
-
-"V"           { return T_V; }
-"F"           { return T_F; }
-
-"//".*        ;
-"/*"          BEGIN(coment);
-<coment>"*/"  BEGIN(INITIAL);
-<coment>.     ;
-<coment>\n    nlin++;
-
-<coment><<EOF>> {
-    fprintf(stderr,
-        "Erro: comentario nao fechado. Linha %d\n", nlin);
-    exit(10);
-}
-
-{identificador} {
-    if (yyleng >= sizeof(atomo)) {
-        fprintf(stderr,
-            "Erro lexico na linha %d: identificador muito longo\n",
-            nlin);
-        exit(10);
-    }
-
-    strcpy(atomo, yytext);
-    return T_IDENTIF;
-}
-
-{numero} {
-    if (yyleng >= sizeof(atomo)) {
-        fprintf(stderr,
-            "Erro lexico na linha %d: numero muito longo\n",
-            nlin);
-        exit(10);
-    }
-
-    strcpy(atomo, yytext);
-    return T_NUMERO;
-}
-
-{espaco}        ;
-{novalinha}     nlin++;
-
-. {
-    fprintf(stderr,
-        "Erro lexico na linha %d: %s\n", nlin, yytext);
-    exit(10);
-}
+identificador   [a-zA-Z][a-zA-Z0-9]*
+numero          [0-9]+
+espaco          [ \t\r]+
+novaLinha       \n
 
 %%
 
-int yywrap(void) {
-    return 1;
+"//".*              ;
+
+programa            return T_PROGRAMA;
+inicio              return T_INICIO;
+fimprograma         return T_FIMPROGRAMA;
+leia                return T_LEIA;
+escreva             return T_ESCREVA;
+se                  return T_SE;
+entao               return T_ENTAO;
+senao               return T_SENAO;
+fimse               return T_FIMSE;
+enquanto            return T_ENQUANTO;
+faca                return T_FACA;
+fimenquanto         return T_FIMENQUANTO;
+fn                  return T_FUNCAO;
+fimfn               return T_FIMFUNCAO;
+retorne             return T_RETORNE;
+inteiro             return T_INTEIRO;
+logico              return T_LOGICO;
+V                   return T_VERDADEIRO;
+F                   return T_FALSO;
+e                   return T_E;
+ou                  return T_OU;
+nao                 return T_NAO;
+div                 return T_DIV;
+
+"+"                 return T_MAIS;
+"-"                 return T_MENOS;
+"*"                 return T_VEZES;
+">"                 return T_MAIOR;
+"<"                 return T_MENOR;
+"="                 return T_IGUAL;
+"<-"                return T_ATRIBUICAO;
+"("                 return T_ABRE;
+")"                 return T_FECHA;
+
+ /* Nome seguido de "(" sem espaco: nome de funcao (na definicao e na
+    chamada). Por ser o casamento mais longo, tem prioridade sobre
+    {identificador}. O "(" ja foi consumido e nao entra no atomo. */
+{identificador}"("   {
+                        copiaAtomo(yytext, yyleng - 1);
+                        return T_NOME_FUNCAO;
+                    }
+{identificador}     {
+                        copiaAtomo(yytext, yyleng);
+                        return T_IDENTIFICADOR;
+                    }
+{numero}            {
+                        copiaAtomo(yytext, yyleng);
+                        return T_NUMERO;
+                    }
+
+{espaco}            ;
+{novaLinha}         numeroLinha++;
+.                   erro("simbolo '%s' invalido", yytext);
+
+%%
+
+/* Guarda em "atomo" os "tamanho" primeiros caracteres do lexema. */
+void copiaAtomo(const char *texto, int tamanho) {
+    if (tamanho >= TAMANHO_ATOMO)
+        erro("identificador ou numero muito longo: '%s'", texto);
+    strncpy(atomo, texto, tamanho);
+    atomo[tamanho] = '\0';
 }
