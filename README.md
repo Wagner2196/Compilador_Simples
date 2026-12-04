@@ -12,23 +12,28 @@
 
 Este projeto foi desenvolvido como trabalho acadêmico da disciplina de **Teoria de Linguagens e Compiladores**, do curso de Bacharelado em Ciência da Computação da Universidade Federal de Alfenas (UNIFAL-MG).
 
-O trabalho consiste na implementação e extensão de um compilador para a linguagem Simples, utilizando como referência os materiais didáticos e códigos-base disponibilizados pelo Prof. Luiz Eduardo da Silva, autor do livro **Teoria de Linguagens e Compiladores**.
+O projeto consiste na implementação e extensão de um compilador para a linguagem Simples, utilizando como referência os fundamentos teóricos, materiais didáticos e códigos-base disponibilizados pelo Prof. Luiz Eduardo da Silva, autor do livro **Teoria de Linguagens e Compiladores**.
 
-O compilador realiza análises léxica, sintática e semântica, traduzindo programas escritos na linguagem Simples em instruções executáveis pela Máquina Virtual Simples (MVS).
+O compilador integra as etapas de análise léxica, análise sintática, análise semântica e geração de código, permitindo a tradução de programas escritos na linguagem Simples em instruções executáveis pela Máquina Virtual Simples (MVS).
+
+O desenvolvimento contempla o suporte a funções com parâmetros, múltiplos pontos de retorno, chamadas aninhadas, recursividade, controle de escopos, gerenciamento de memória e validação semântica.
 
 ## Objetivos
 
 O principal objetivo do projeto é implementar o suporte a funções semelhantes às encontradas na linguagem C, permitindo múltiplos pontos de saída por meio do comando `retorne`.
 
-Os objetivos específicos incluem:
+### Objetivos específicos
 
 - Implementar a declaração e chamada de funções.
 - Implementar a passagem de parâmetros por valor.
 - Permitir múltiplos pontos de retorno.
-- Implementar o controle de escopos.
+- Implementar o controle de escopos globais e locais.
+- Desenvolver estruturas para gerenciamento de símbolos.
 - Validar os tipos e a quantidade de argumentos.
+- Verificar a compatibilidade dos tipos de retorno.
 - Permitir chamadas aninhadas e recursivas.
 - Gerenciar os registros de ativação das funções.
+- Implementar mecanismos de identificação de erros.
 - Gerar código compatível com a Máquina Virtual Simples.
 - Validar o funcionamento do compilador por meio de testes.
 
@@ -45,6 +50,7 @@ Os objetivos específicos incluem:
 | Linux / WSL | Ambiente de desenvolvimento |
 | Git | Controle de versão |
 | GitHub | Hospedagem e desenvolvimento colaborativo |
+| Visual Studio Code | Ambiente de edição e desenvolvimento |
 
 ## Arquitetura do compilador
 
@@ -56,7 +62,7 @@ flowchart TD
     D <--> E["Tabela de Símbolos"]
     D <--> F["Pilha Semântica"]
     C --> G["Geração de Código"]
-    G --> H["Código Intermediário (.mvs)"]
+    G --> H["Código MVS (.mvs)"]
     H --> I["Máquina Virtual Simples"]
     I --> J["Resultado da Execução"]
 ```
@@ -75,10 +81,17 @@ flowchart TD
 
 A análise semântica e a geração de código são realizadas durante a análise sintática, por meio das ações associadas às regras gramaticais do Bison.
 
-## Funcionalidades implementadas
+## Desenvolvimento e contribuições técnicas
+
+O desenvolvimento do projeto envolveu a implementação, adaptação e extensão dos componentes necessários à construção do compilador, integrando conceitos de linguagens formais, estruturas de dados, gerenciamento de memória e tradução de programas.
 
 ### Análise léxica
 
+O analisador léxico foi desenvolvido utilizando Flex, sendo responsável pela identificação e classificação dos elementos presentes no código-fonte.
+
+Entre as funcionalidades implementadas e integradas estão:
+
+- [x] Definição e organização dos tokens da linguagem.
 - [x] Reconhecimento de palavras reservadas.
 - [x] Reconhecimento de identificadores.
 - [x] Reconhecimento de números inteiros.
@@ -87,14 +100,21 @@ A análise semântica e a geração de código são realizadas durante a anális
 - [x] Reconhecimento de operadores lógicos.
 - [x] Reconhecimento de nomes de funções.
 - [x] Reconhecimento de comentários.
-- [x] Identificação de símbolos inválidos.
 - [x] Controle da numeração das linhas.
+- [x] Identificação de símbolos inválidos.
+- [x] Tratamento de erros léxicos.
+- [x] Distinção entre palavras reservadas e nomes de funções.
 - [x] Tratamento de palavras reservadas seguidas de parênteses.
 
 ### Análise sintática
 
+O analisador sintático foi desenvolvido utilizando GNU Bison, sendo responsável por verificar a estrutura gramatical dos programas escritos na linguagem Simples.
+
+Entre as funcionalidades implementadas e integradas estão:
+
+- [x] Estruturação da gramática da linguagem.
 - [x] Reconhecimento da estrutura de programas.
-- [x] Declaração de variáveis.
+- [x] Declaração de variáveis globais e locais.
 - [x] Declaração de funções.
 - [x] Declaração de parâmetros.
 - [x] Chamadas de funções.
@@ -103,13 +123,22 @@ A análise semântica e a geração de código são realizadas durante a anális
 - [x] Estruturas condicionais.
 - [x] Estruturas de repetição.
 - [x] Expressões aritméticas, relacionais e lógicas.
-- [x] Comando `retorne`.
+- [x] Integração do comando `retorne` à gramática.
+- [x] Suporte a chamadas aninhadas e recursivas.
+- [x] Integração das ações semânticas às produções gramaticais.
 
 ### Análise semântica
 
+A análise semântica é responsável por verificar a consistência das operações realizadas pelo programa, garantindo que as construções sintaticamente válidas também respeitem as regras semânticas da linguagem.
+
+Entre as funcionalidades implementadas estão:
+
 - [x] Implementação da tabela de símbolos.
 - [x] Implementação da pilha semântica.
-- [x] Controle de escopos globais e locais.
+- [x] Controle dos escopos global e local.
+- [x] Gerenciamento das declarações de variáveis.
+- [x] Gerenciamento das declarações de parâmetros.
+- [x] Gerenciamento das declarações de funções.
 - [x] Verificação de identificadores não declarados.
 - [x] Verificação de declarações duplicadas.
 - [x] Verificação de compatibilidade de tipos.
@@ -117,9 +146,12 @@ A análise semântica e a geração de código são realizadas durante a anális
 - [x] Validação dos tipos dos argumentos.
 - [x] Validação dos tipos de retorno.
 - [x] Restrição do comando `retorne` ao interior das funções.
-- [x] Verificação de caminhos que podem terminar sem retorno.
+- [x] Verificação dos caminhos de retorno das funções.
+- [x] Tratamento de erros semânticos.
 
 ### Suporte a funções
+
+O suporte a funções constitui o principal objetivo do projeto, permitindo a modularização de programas e a reutilização de código na linguagem Simples.
 
 - [x] Funções com retorno inteiro.
 - [x] Funções com retorno lógico.
@@ -129,19 +161,51 @@ A análise semântica e a geração de código são realizadas durante a anális
 - [x] Múltiplos pontos de retorno.
 - [x] Chamadas aninhadas.
 - [x] Chamadas recursivas.
-- [x] Variáveis locais.
+- [x] Declaração de variáveis locais.
+- [x] Controle do escopo das funções.
 - [x] Gerenciamento dos registros de ativação.
+- [x] Controle do fluxo de execução.
+
+### Gerenciamento de memória
+
+O gerenciamento de memória foi integrado ao processo de geração de código, permitindo a organização dos dados utilizados durante a execução dos programas.
+
+- [x] Gerenciamento de variáveis globais.
+- [x] Gerenciamento de variáveis locais.
+- [x] Cálculo dos endereços dos parâmetros.
+- [x] Cálculo do endereço destinado ao valor de retorno.
+- [x] Organização dos registros de ativação.
+- [x] Alocação de memória.
+- [x] Liberação de memória.
+- [x] Preservação dos contextos de execução das funções.
+- [x] Gerenciamento da passagem de parâmetros por valor.
 
 ### Geração de código
 
-- [x] Geração de instruções para a MVS.
-- [x] Gerenciamento de variáveis globais e locais.
-- [x] Gerenciamento dos endereços dos parâmetros.
-- [x] Alocação e liberação de memória.
+O compilador realiza a tradução das construções da linguagem Simples para instruções compatíveis com a Máquina Virtual Simples.
+
+- [x] Geração de instruções de acesso à memória.
+- [x] Geração de operações aritméticas.
+- [x] Geração de operações relacionais.
+- [x] Geração de operações lógicas.
 - [x] Geração de rótulos.
-- [x] Geração de desvios condicionais e incondicionais.
-- [x] Geração de chamadas e retornos de funções.
-- [x] Geração de operações aritméticas e lógicas.
+- [x] Geração de desvios condicionais.
+- [x] Geração de desvios incondicionais.
+- [x] Geração de código para estruturas de repetição.
+- [x] Geração de código para estruturas condicionais.
+- [x] Geração de código para chamadas de funções.
+- [x] Geração de código para retorno de funções.
+- [x] Integração entre análise sintática, análise semântica e geração de código.
+
+### Validação e aprimoramento
+
+O projeto foi desenvolvido de maneira incremental, acompanhado de testes funcionais, verificações semânticas e comparações com os resultados de referência.
+
+Durante o desenvolvimento, foram realizados aprimoramentos nas regras léxicas, nas produções gramaticais, nas verificações semânticas e no controle do fluxo de execução das funções.
+
+A validação contemplou programas válidos e programas contendo erros intencionais, permitindo verificar tanto a geração correta de código quanto a capacidade do compilador de identificar e rejeitar construções inválidas.
+
+Ao final do processo de validação, foram aprovados os 12 testes oficiais disponibilizados pelo professor e os 12 testes adicionais elaborados durante o projeto, totalizando 24 casos de teste aprovados.
 
 ## Estrutura do projeto
 
@@ -174,6 +238,8 @@ Compilador_Simples/
 | `README.md` | Documentação do projeto. |
 
 ## Funções implementadas
+
+O compilador possui 22 funções C escritas manualmente, distribuídas entre os arquivos `utils.c`, `lexico.l` e `sintatico.y`, sem considerar as funções geradas automaticamente pelo Flex e pelo Bison.
 
 ### Tratamento de erros
 
@@ -227,8 +293,6 @@ Compilador_Simples/
 | `copiaAtomo()` | `lexico.l` | Armazena o lexema reconhecido pelo analisador léxico. |
 | `main()` | `sintatico.y` | Gerencia os arquivos e inicia o processo de compilação. |
 
-Ao todo, o compilador possui 22 funções C escritas manualmente, sem considerar as funções geradas automaticamente pelo Flex e pelo Bison.
-
 ## Instalação e configuração
 
 ### Pré-requisitos
@@ -271,6 +335,16 @@ O Makefile executa as seguintes etapas:
 3. Compilação do código utilizando GCC.
 4. Geração do executável `simples`.
 
+### Arquivos gerados
+
+| Arquivo | Finalidade |
+|---|---|
+| `lexico.c` | Código C gerado pelo Flex. |
+| `sintatico.c` | Código C gerado pelo Bison. |
+| `sintatico.h` | Definições utilizadas na integração dos analisadores. |
+| `sintatico.output` | Relatório da gramática e dos estados do analisador sintático. |
+| `simples` | Executável do compilador. |
+
 ### Limpeza dos arquivos gerados
 
 ```bash
@@ -309,7 +383,7 @@ mkdir -p validacao
 cp testes/*.simples validacao/
 ```
 
-Em seguida:
+Em seguida, execute:
 
 ```bash
 ./simples validacao/t1.simples
@@ -429,6 +503,29 @@ Saida = 10
 
 O exemplo demonstra que a alteração realizada no parâmetro da função não modifica o valor da variável original.
 
+### Exemplo 5 — Função com retorno lógico
+
+```text
+programa exemplo
+
+fn logico maior(inteiro a inteiro b)
+inicio
+    retorne a > b
+fimfn
+
+inicio
+    escreva maior(10 5)
+fimprograma
+```
+
+Saída esperada:
+
+```text
+Saida = 1
+```
+
+Na Máquina Virtual Simples, os valores lógicos são representados numericamente, sendo `1` verdadeiro e `0` falso.
+
 ## Instruções da Máquina Virtual Simples
 
 Entre as principais instruções utilizadas pelo compilador estão:
@@ -448,6 +545,12 @@ Entre as principais instruções utilizadas pelo compilador estão:
 | `SUBT` | Realiza uma subtração. |
 | `MULT` | Realiza uma multiplicação. |
 | `DIVI` | Realiza uma divisão. |
+| `CMMA` | Realiza uma comparação de maior. |
+| `CMME` | Realiza uma comparação de menor. |
+| `CMIG` | Realiza uma comparação de igualdade. |
+| `CONJ` | Realiza uma conjunção lógica. |
+| `DISJ` | Realiza uma disjunção lógica. |
+| `NEGA` | Realiza uma negação lógica. |
 | `DSVS` | Realiza um desvio incondicional. |
 | `DSVF` | Realiza um desvio quando a condição é falsa. |
 | `SVCP` | Salva o endereço de retorno da chamada. |
@@ -460,6 +563,18 @@ Entre as principais instruções utilizadas pelo compilador estão:
 ## Testes e validação
 
 O compilador foi submetido a 24 casos de teste, incluindo os testes oficiais disponibilizados pelo professor e testes adicionais desenvolvidos durante a implementação.
+
+A estratégia de validação contemplou:
+
+- Testes de compilação.
+- Testes de análise léxica.
+- Testes de análise sintática.
+- Testes de análise semântica.
+- Testes de geração de código.
+- Testes de execução na máquina virtual.
+- Comparação com os arquivos MVS de referência.
+- Testes de rejeição de programas inválidos.
+- Testes de regressão.
 
 ### Resultados
 
@@ -505,6 +620,8 @@ O compilador foi submetido a 24 casos de teste, incluindo os testes oficiais dis
 
 Os testes envolvendo programas inválidos são considerados aprovados quando o compilador identifica e rejeita corretamente o erro esperado.
 
+Os testes adicionais foram elaborados e executados em um ambiente local de validação.
+
 ### Comparação com os resultados de referência
 
 Os arquivos MVS gerados nos 12 testes oficiais foram comparados com os arquivos de referência fornecidos pelo professor.
@@ -517,50 +634,26 @@ diff -w testes/t1.mvs validacao/t1.mvs
 
 Não foram identificadas diferenças nas comparações realizadas, desconsiderando diferenças de espaços em branco.
 
-## Correções e melhorias
+## Conceitos de Ciência da Computação aplicados
 
-Durante o processo de desenvolvimento e validação, foram identificados e corrigidos dois problemas adicionais.
+O desenvolvimento do projeto possibilitou a aplicação prática de diferentes conceitos estudados ao longo do curso de Ciência da Computação.
 
-### Validação dos caminhos de retorno
-
-Inicialmente, funções que não possuíam um comando de retorno ou apresentavam caminhos condicionais sem retorno poderiam ser aceitas pelo compilador.
-
-Essa situação poderia comprometer o fluxo de execução na máquina virtual.
-
-Para solucionar o problema, foi implementada uma verificação utilizando os valores semânticos das regras gramaticais do Bison.
-
-A implementação permite identificar:
-
-- Funções sem comando de retorno.
-- Estruturas condicionais com caminhos sem retorno.
-- Sequências de comandos que garantem um retorno.
-
-A análise é conservadora e não realiza uma análise completa de todos os possíveis comportamentos em tempo de execução.
-
-### Reconhecimento de palavras reservadas
-
-Foi identificado um problema no analisador léxico relacionado ao reconhecimento de palavras reservadas seguidas imediatamente de parênteses.
-
-Por exemplo:
-
-```text
-se(x > 5)
-```
-
-O analisador poderia interpretar incorretamente essa construção como um nome de função.
-
-A solução utilizou o recurso de contexto posterior, denominado *trailing context*, disponibilizado pelo Flex.
-
-Exemplo:
-
-```lex
-se/"("    return T_SE;
-se        return T_SE;
-```
-
-Dessa forma, a palavra reservada é reconhecida corretamente, preservando o parêntese para a próxima etapa da análise léxica.
-
-Após as correções, os testes oficiais e adicionais foram executados novamente, sem regressões identificadas.
+| Conceito | Aplicação no projeto |
+|---|---|
+| Linguagens formais | Definição e reconhecimento da linguagem Simples. |
+| Expressões regulares | Reconhecimento dos elementos léxicos. |
+| Autômatos finitos | Fundamentos do reconhecimento léxico realizado pelo Flex. |
+| Gramáticas livres de contexto | Definição da estrutura sintática da linguagem. |
+| Análise sintática LR | Fundamentos do processamento sintático realizado pelo Bison. |
+| Estruturas de dados | Implementação da tabela de símbolos e da pilha semântica. |
+| Escopo de variáveis | Gerenciamento de símbolos globais e locais. |
+| Gerenciamento de memória | Organização de variáveis, parâmetros e retornos. |
+| Recursividade | Implementação e execução de chamadas recursivas. |
+| Registros de ativação | Organização dos contextos de execução das funções. |
+| Sistemas de tipos | Validação de expressões, parâmetros e retornos. |
+| Geração de código | Tradução das construções da linguagem para instruções MVS. |
+| Engenharia de software | Desenvolvimento incremental, testes e documentação. |
+| Controle de versão | Organização do desenvolvimento colaborativo utilizando Git. |
 
 ## Limitações conhecidas
 
@@ -578,13 +671,13 @@ Os resultados obtidos nos testes demonstram a conformidade com os cenários aval
 
 ## Desenvolvedores
 
-Projeto desenvolvido de forma colaborativa por:
+Projeto desenvolvido de forma colaborativa por estudantes do curso de Bacharelado em Ciência da Computação da Universidade Federal de Alfenas.
 
 <table>
   <tr>
     <td align="center">
       <a href="https://github.com/Wagner2196">
-        <img src="https://github.com/Wagner2196.png" width="120px;" alt="Wagner Donizete Gonçalves"/>
+        <img src="https://github.com/Wagner2196.png" width="120px" alt="Wagner Donizete Gonçalves"/>
         <br />
         <b>Wagner Donizete Gonçalves</b>
       </a>
@@ -593,7 +686,7 @@ Projeto desenvolvido de forma colaborativa por:
     </td>
     <td align="center">
       <a href="https://github.com/Gabrielrzdev">
-        <img src="https://github.com/Gabrielrzdev.png" width="120px;" alt="Gabriel Ramirez Cardoso Rodrigues"/>
+        <img src="https://github.com/Gabrielrzdev.png" width="120px" alt="Gabriel Ramirez Cardoso Rodrigues"/>
         <br />
         <b>Gabriel Ramirez Cardoso Rodrigues</b>
       </a>
@@ -609,36 +702,48 @@ Agradecemos ao Prof. Luiz Eduardo da Silva, responsável pela disciplina de Teor
 
 Seu livro, **Teoria de Linguagens e Compiladores**, constituiu uma importante referência teórica e prática para o desenvolvimento deste projeto.
 
-Os materiais e códigos-base fornecidos serviram de fundamento para a implementação, adaptação e extensão do compilador da linguagem Simples, contribuindo diretamente para a compreensão das etapas de compilação e geração de código.
+Os materiais e códigos-base fornecidos serviram de fundamento para a implementação, adaptação e extensão do compilador da linguagem Simples, contribuindo diretamente para a compreensão das etapas de compilação, análise semântica, gerenciamento de memória e geração de código.
+
+O desenvolvimento realizado pela dupla foi fundamentado nesses conhecimentos, respeitando a autoria dos materiais originais e reconhecendo sua importância para a formação acadêmica e para a construção do projeto.
 
 <table>
   <tr>
     <td align="center">
       <a href="https://github.com/luizedsilva">
-        <img src="https://github.com/luizedsilva.png" width="120px;" alt="Prof. Luiz Eduardo da Silva"/>
+        <img src="https://github.com/luizedsilva.png" width="120px" alt="Prof. Luiz Eduardo da Silva"/>
         <br />
         <b>Prof. Luiz Eduardo da Silva</b>
       </a>
       <br />
       <sub>Professor e autor do material de referência</sub>
       <br />
-      <sub>Universidade Federal de Alfenas</sub>
+      <sub>Universidade Federal de Alfenas — UNIFAL-MG</sub>
+      <br />
+      <a href="https://luizedsilva.github.io/Livro-LTC/">
+        Teoria de Linguagens e Compiladores
+      </a>
     </td>
   </tr>
 </table>
 
 ## Referências
 
+### Referência principal
+
 **SILVA, Luiz Eduardo da. Teoria de Linguagens e Compiladores.**
 
-Material didático utilizado como referência para o desenvolvimento do projeto.
+Material didático e códigos-base utilizados como referência para o desenvolvimento do projeto.
 
 - [Livro — Teoria de Linguagens e Compiladores](https://luizedsilva.github.io/Livro-LTC/)
 - [GitHub — Prof. Luiz Eduardo da Silva](https://github.com/luizedsilva)
+
+### Referências complementares
+
 - [Documentação oficial do Flex](https://westes.github.io/flex/manual/)
 - [Documentação oficial do GNU Bison](https://www.gnu.org/software/bison/manual/)
 - [Documentação oficial do GCC](https://gcc.gnu.org/onlinedocs/)
 - [Documentação oficial do GNU Make](https://www.gnu.org/software/make/manual/)
+- [Documentação oficial do Git](https://git-scm.com/doc)
 
 ## Informações acadêmicas
 
@@ -654,13 +759,21 @@ Material didático utilizado como referência para o desenvolvimento do projeto.
 
 ## Considerações finais
 
-O desenvolvimento deste projeto permitiu aplicar conceitos fundamentais de teoria de linguagens e construção de compiladores, integrando análise léxica, análise sintática, análise semântica, gerenciamento de memória e geração de código.
+O desenvolvimento deste projeto permitiu aplicar conceitos fundamentais de teoria de linguagens e construção de compiladores, integrando análise léxica, análise sintática, análise semântica, estruturas de dados, gerenciamento de memória e geração de código.
 
 A implementação do suporte a funções possibilitou compreender aspectos importantes relacionados ao controle de escopos, passagem de parâmetros, recursividade, registros de ativação e gerenciamento do fluxo de execução.
+
+A integração entre Flex, GNU Bison e a linguagem C proporcionou uma experiência prática na construção de um compilador, desde o reconhecimento dos elementos do código-fonte até a geração de instruções executáveis pela Máquina Virtual Simples.
+
+O processo de desenvolvimento colaborativo, acompanhado de testes e controle de versão, também possibilitou a aplicação de práticas de engenharia de software, organização de código e documentação técnica.
 
 Os resultados obtidos durante a validação demonstraram o funcionamento das funcionalidades propostas nos casos de teste avaliados.
 
 ---
+
+<p align="center">
+  <strong>Compilador da Linguagem Simples</strong>
+</p>
 
 <p align="center">
   Desenvolvido por estudantes de Ciência da Computação da UNIFAL-MG.
